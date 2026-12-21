@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.VocaLaunch" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#D94826</item>
+    </style>
+</resources>
