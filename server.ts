@@ -12,6 +12,7 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === "production";
+const CAPACITOR_WEB_ORIGIN = "https://localhost";
 
 // Shared Gemini client for natural language intent parsing
 const ai = new GoogleGenAI({
@@ -296,6 +297,20 @@ async function analyzeCommandIntent(
 
 async function createServer() {
   const app = express();
+  app.use("/api", (req, res, next) => {
+    res.vary("Origin");
+    if (req.get("Origin") !== CAPACITOR_WEB_ORIGIN) {
+      return next();
+    }
+
+    res.setHeader("Access-Control-Allow-Origin", CAPACITOR_WEB_ORIGIN);
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (req.method === "OPTIONS") {
+      return res.sendStatus(204);
+    }
+    return next();
+  });
   app.use(express.json({ limit: "15mb" }));
 
   // Health check
