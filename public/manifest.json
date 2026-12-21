@@ -1,0 +1,18 @@
+{
+  "name": "VocaLaunch — Live Voice Android Launcher",
+  "short_name": "VocaLaunch",
+  "description": "Record voice live, analyze speech acoustics and natural language intent, and launch Android apps.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7F8",
+  "theme_color": "#D94826",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
