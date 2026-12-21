@@ -1,8 +1,9 @@
-name: Build Capacitor Android APK
+name: Build Android APK
 
 on:
   push:
     branches: [ build-vocalaunch-capacitor-apk ]
+  workflow_dispatch:
 
 permissions:
   contents: read
