@@ -1,0 +1,8 @@
+{
+  "appId": "com.vocalaunch.app",
+  "appName": "VocaLaunch",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

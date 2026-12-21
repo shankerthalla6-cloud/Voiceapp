@@ -1,0 +1,48 @@
+name: Build Capacitor Android APK
+
+on:
+  push:
+    branches: [ build-vocalaunch-capacitor-apk ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and build web assets
+        run: npm run lint && npm run build
+        env:
+          VITE_API_BASE_URL: https://your-vocalaunch-host
+
+      - name: Sync Capacitor Android project
+        run: npx cap sync android
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: VocaLaunch-capacitor-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -35,6 +35,12 @@ const STORAGE_KEYS = {
   prefs: "vocalaunch_prefs_v1",
 };
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
 const DEFAULT_PREFS: UserPreferences = {
   autoStopOnSilence: true,
   spokenFeedback: false,
@@ -176,7 +182,7 @@ export default function App() {
     if (!text.trim()) return;
     setIsSpeaking(true);
     try {
-      const response = await fetch("/api/voice/speak", {
+      const response = await fetch(apiUrl("/api/voice/speak"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, voice: preferences.ttsVoice }),
@@ -221,7 +227,7 @@ export default function App() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("/api/voice/analyze-audio", {
+      const response = await fetch(apiUrl("/api/voice/analyze-audio"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -268,7 +274,7 @@ export default function App() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("/api/voice/analyze-text", {
+      const response = await fetch(apiUrl("/api/voice/analyze-text"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
